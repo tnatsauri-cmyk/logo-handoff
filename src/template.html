@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Handoff</title>
+<style>
+  @font-face {
+    font-family: "Dachi the Lynx";
+    src: url(data:font/otf;base64,__FONT_DACHI__) format("opentype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face { font-family: "Bluebird Sans"; src: url(data:font/ttf;base64,__BB_Regular__) format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Bluebird Sans"; src: url(data:font/ttf;base64,__BB_Medium__) format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Bluebird Sans"; src: url(data:font/ttf;base64,__BB_SemiBold__) format("truetype"); font-weight: 600; }
+  @font-face { font-family: "Bluebird Sans"; src: url(data:font/ttf;base64,__BB_Bold__) format("truetype"); font-weight: 700; }
+  :root {
+    --blue: #1f4dff;
+    --lime: #d8ff6a;
+    --bad: #ff5b4a;
+    --r-card: 30px;
+    --head: "Bluebird Sans", -apple-system, "Helvetica Neue", sans-serif;
+    --display: "Dachi the Lynx", "Bluebird Sans", sans-serif;
+    --font: "Bluebird Sans", -apple-system, "Segoe UI", "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #e8e8ee; --surface: #ffffff; --surface-2: #f1f1f5; --dark-card: #26272f;
+    --ink: #17181d; --muted: #6d6e78; --line: #dcdce4; --input: #ffffff; --bad-bg: #fff0ee;
+    --accent-text: #1f4dff;
+  }
+  html[data-theme="dark"] {
+    --bg: #111217; --surface: #1c1d24; --surface-2: #2a2b34; --dark-card: #26272f;
+    --ink: #f2f2f5; --muted: #9a9ba6; --line: #34353f; --input: #15161b; --bad-bg: #3a1d1a;
+    --accent-text: #8fa6ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 500 15px/1.5 var(--font); background: var(--bg); color: var(--ink); transition: background .2s, color .2s; }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 22px 90px; display: grid; gap: 18px; }
+  main > * { min-width: 0; }
+  .caps { font-family: var(--head); font-weight: 700; text-transform: uppercase; }
+
+  /* top bar */
+  .topbar { display: flex; justify-content: flex-end; gap: 10px; }
+  .seg { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 4px; gap: 2px; }
+  .seg button { border: 0; background: none; color: var(--muted); font-family: var(--head); font-weight: 700; font-size: 12px; letter-spacing: .04em; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: var(--blue); color: #fff; }
+  .langpick { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border-radius: 999px; padding: 4px 6px 4px 14px; }
+  .langpick select { appearance: none; -webkit-appearance: none; border: 0; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M1 1l4 4 4-4%27 stroke=%27white%27 stroke-width=%271.6%27 fill=%27none%27/%3E%3C/svg%3E") no-repeat right 12px center; color: #fff; font-family: var(--font); font-weight: 700; font-size: 13px; padding: 7px 32px 7px 14px; border-radius: 999px; cursor: pointer; }
+  .langpick select option { color: #17181d; background: #fff; }
+
+  .card { border-radius: var(--r-card); padding: 28px 30px; transition: background .2s; }
+  .card.white { background: var(--surface); }
+  .card.blue { background: var(--blue); color: #fff; }
+  .card.dark { background: var(--dark-card); color: #fff; }
+  html[data-theme="dark"] .card.dark { border: 1.5px solid var(--line); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 40px 36px 36px; }
+  .eyebrow { font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: .1em; opacity: .9; }
+  .hero h1 { font-size: clamp(30px, 5.2vw, 58px); line-height: 1.08; margin: 16px 0 16px; letter-spacing: -.01em; }
+  .hero h1 .line2 { position: relative; display: inline-block; }
+  .hero p { margin: 0; max-width: 560px; opacity: .92; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 14px; font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+  .pill.lime { background: var(--lime); color: #17181d; }
+  .hero .pill.lime { position: absolute; top: 32px; right: 32px; transform: rotate(8deg); font-size: 12px; padding: 7px 16px; }
+
+  h2 { font-size: 20px; margin: 0 0 20px; letter-spacing: .01em; display: flex; align-items: center; gap: 12px; }
+  /* დიდი სათაურები: Dachi the Lynx. ფონტში ჩვეულებრივი ქართული ასოები თავად არის მთავრულის სტილის, ამიტომ ტექსტს არ ვცვლით */
+  h1.caps, h2.caps { font-family: var(--display); font-weight: 400; font-synthesis: none; text-transform: none; letter-spacing: .01em; }
+  html:not([lang="ka"]) h1.caps, html:not([lang="ka"]) h2.caps { text-transform: uppercase; }
+  /* ქართულში ბრაუზერის uppercase Bluebird-ის მთავრულს აფუჭებს: მთავრულს JS წერს, ამიტომ აქ გამოვრთავთ */
+  html[lang="ka"] * { text-transform: none !important; }
+  h2.caps { font-size: 24px; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--head); font-weight: 700; font-size: 14px; flex: none; }
+  .dark .num { background: var(--lime); color: #17181d; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  .pair { display: flex; gap: 10px; }
+  .pair > div { flex: 1; }
+  label.f { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 7px 4px; }
+  input[type=text], input[type=number] { width: 100%; padding: 12px 18px; border: 2px solid var(--line); border-radius: 999px; font: inherit; background: var(--input); color: var(--ink); }
+  input::placeholder { color: var(--muted); opacity: .7; }
+  input[type=text]:focus, input[type=number]:focus, select:focus { outline: none; border-color: var(--blue); }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0 6px; }
+
+  /* format toggles */
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggles label { cursor: pointer; border: 2px solid var(--blue); color: var(--accent-text); border-radius: 999px; padding: 7px 16px; font-family: var(--head); font-weight: 700; font-size: 12px; user-select: none; transition: .12s; }
+  .toggles label:has(input:checked) { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .toggles input { display: none; }
+
+  /* brand colors */
+  .color-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .color-add input[type=text] { flex: 1 1 140px; }
+  .color-add input.hex { flex: 0 1 130px; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; }
+  .swatch-pick { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); padding: 0; overflow: hidden; cursor: pointer; flex: none; background: none; }
+  .swatch-pick::-webkit-color-swatch-wrapper { padding: 0; }
+  .swatch-pick::-webkit-color-swatch { border: 0; border-radius: 50%; }
+  .btn { border: 0; border-radius: 999px; padding: 13px 22px; font-family: var(--head); font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn.lime { background: var(--lime); color: #17181d; }
+  .btn.lime:hover { filter: brightness(.95); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 6px; border-radius: 999px; background: var(--surface-2); font-weight: 700; font-size: 14px; }
+  .chip .dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(127,127,127,.3); }
+  .chip code { font-size: 12px; color: var(--muted); }
+  .chip button { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 17px; line-height: 1; padding: 0 4px; }
+  .chip button:hover { color: var(--bad); }
+  .chips .none { color: var(--muted); font-size: 13px; padding-left: 6px; }
+  .palbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .palbar select { flex: 1 1 200px; min-width: 0; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 11px 16px; font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .palbar select:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: var(--blue); color: #fff; }
+  .palbar .rm:disabled { opacity: .35; cursor: default; }
+
+  /* drop zone */
+  #drop { border: 2.5px dashed rgba(255,255,255,.25); border-radius: 22px; padding: 46px 20px; text-align: center; cursor: pointer; transition: .15s; }
+  #drop.over { border-color: var(--lime); background: rgba(216,255,106,.06); }
+  #drop .big { font-size: clamp(20px, 3.2vw, 32px); line-height: 1.15; }
+  #drop .small { opacity: .7; margin-top: 8px; }
+  .tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tags span { border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; padding: 3px 12px; font-family: var(--head); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+  .tags span:nth-child(2) { transform: rotate(-6deg); }
+  .tags span:nth-child(4) { transform: rotate(5deg); }
+
+  /* added files tray */
+  .drop-msg { margin-top: 16px; text-align: center; font-size: 14px; min-height: 1.5em; }
+  .drop-msg b { color: var(--lime); }
+  .drop-msg .warn { color: #ffb4aa; }
+  .tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .thumb { position: relative; background: rgba(255,255,255,.06); border-radius: 18px; padding: 10px; text-align: center; }
+  .thumb .x { position: absolute; top: 4px; right: 4px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; font-size: 15px; line-height: 1; }
+  .thumb .x:hover { background: var(--bad); }
+  .thumb .ctl { margin-top: 8px; display: grid; gap: 6px; justify-items: center; font-size: 12px; }
+  .thumb .ctl select { width: 100%; max-width: none; font-size: 12px; padding: 5px 10px; }
+  .thumb .ctl.bad { color: #ffb4aa; }
+  .thumb .ctl-label { font-weight: 700; color: var(--lime); }
+  .thumb .ctl-hint { opacity: .7; font-size: 11px; }
+  .thumb .fmts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .thumb .fmts span { border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 1px 8px; font-family: var(--head); font-size: 9px; }
+  .thumb .rc-toggle { font-size: 12px; opacity: .9; }
+  .thumb .img { height: 78px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; }
+  .thumb img { max-width: 90%; max-height: 70px; object-fit: contain; }
+  .thumb .ext { font-family: var(--head); font-weight: 700; font-size: 14px; }
+  .thumb .name { font-size: 11px; opacity: .75; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: #b4b4bc; vertical-align: middle; margin-right: 8px; border: 1px solid var(--line); }
+  .goto { display: inline-block; margin-top: 12px; color: var(--lime); font-weight: 700; font-size: 13px; text-decoration: none; }
+
+  .checker { background-color: #b4b4bc; color: #17181d;   /* ნაცრისფერი უჯრები: თეთრი და მუქი ლოგოც ჩანს */
+    background-image: linear-gradient(45deg,#9a9aa3 25%,transparent 25%,transparent 75%,#9a9aa3 75%),linear-gradient(45deg,#9a9aa3 25%,transparent 25%,transparent 75%,#9a9aa3 75%);
+    background-size: 16px 16px; background-position: 0 0, 8px 8px; }
+
+  /* table */
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-family: var(--head); font-weight: 700; font-size: 10px; color: var(--muted); padding: 8px 8px 12px; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.old { min-width: 170px; max-width: 260px; overflow-wrap: anywhere; color: var(--muted); }
+  td.out { min-width: 170px; font-size: 13px; }
+  td.out .fmts { display: flex; flex-wrap: wrap; gap: 4px; }
+  td.out .fmts span { border: 1.5px solid var(--blue); color: var(--accent-text); border-radius: 999px; padding: 1px 8px; font-family: var(--head); font-size: 9px; }
+  td.out.empty { color: var(--muted); }
+  select { padding: 7px 12px; border: 2px solid var(--line); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; background: var(--input); color: var(--ink); max-width: 180px; }
+  select.need { border-color: var(--bad); background: var(--bad-bg); }
+  .fmt { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--dark-card); color: #fff; font-family: var(--head); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+  html[data-theme="dark"] .fmt { background: var(--surface-2); }
+  .na { color: var(--muted); }
+  .rm { border: 0; background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 16px; width: 30px; height: 30px; border-radius: 50%; }
+  .rm:hover { background: var(--bad); color: #fff; }
+  tr.unsupported td { color: var(--bad); }
+  .empty-msg { color: var(--muted); text-align: center; padding: 26px; }
+  .color-cell { display: flex; align-items: center; gap: 6px; }
+  .color-cell .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(127,127,127,.3); flex: none; }
+  .rc-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .rc-toggle input { width: 18px; height: 18px; accent-color: var(--blue); }
+
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .summary .pill { background: var(--surface-2); color: var(--ink); }
+  .summary .pill.ok { background: var(--lime); color: #17181d; }
+  .summary .pill.bad { background: var(--bad); color: #fff; }
+
+  /* result */
+  .result-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .result-head h2 { margin: 0; }
+  .lime-num { background: var(--lime) !important; color: #17181d !important; }
+  .small-seg { background: rgba(255,255,255,.15); }
+  .small-seg button { color: #fff; }
+  .small-seg button.on { background: #fff; color: var(--blue); }
+  .result-note { margin: 14px 0 0; opacity: .85; font-size: 14px; }
+  .blockers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .blockers .pill { background: #fff; color: var(--bad); font-size: 11px; }
+  .missing { margin-top: 18px; background: rgba(0,0,0,.18); border-radius: 22px; padding: 16px 20px; }
+  .missing h3 { font-size: 13px; margin: 0 0 10px; }
+  .missing ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+  .missing li b { font-weight: 700; }
+  .missing .why { opacity: .75; font-size: 12px; }
+  .missing .ok { color: var(--lime); font-weight: 700; }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 18px; }
+  .rcard { background: rgba(255,255,255,.12); border-radius: 22px; padding: 12px; }
+  .rcard.dup { outline: 3px solid var(--bad); }
+  .rcard .img { height: 140px; border-radius: 14px; display: grid; place-items: center; overflow: hidden; }
+  .rcard img { max-width: 100%; max-height: 140px; object-fit: contain; }
+  .rcard .ext { font-family: var(--head); font-weight: 700; font-size: 18px; }
+  .rcard .nm { width: 100%; margin-top: 10px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); background: rgba(0,0,0,.15); color: #fff; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700; }
+  .rcard .nm:focus { outline: none; border-color: var(--lime); }
+  .rcard .path { font-family: ui-monospace, Menlo, monospace; font-size: 11px; opacity: .7; margin-top: 6px; overflow-wrap: anywhere; }
+  .rcard .tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; background: var(--lime); color: #17181d; border-radius: 999px; padding: 2px 10px; }
+  .rcard .tag.plain { background: rgba(255,255,255,.85); }
+  .rcard .tag.warn { background: #fff; color: var(--bad); }
+  .dl-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .btn.big { font-size: 14px; padding: 18px 30px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .dl-info { font-size: 14px; opacity: .9; }
+
+  #svgWork { position: absolute; left: -100000px; top: 0; width: 1000px; height: 1000px; overflow: hidden; }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="topbar">
+    <label class="langpick"><span aria-hidden="true">🌐</span><select id="langSwitch" aria-label="Language">
+      <option value="ka">ქართული</option><option value="en">English</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="zh">中文</option>
+    </select></label>
+    <div class="seg" id="themeSwitch">
+      <button data-theme="light" data-i18n="light"></button><button data-theme="dark" data-i18n="dark"></button>
+    </div>
+  </div>
+
+  <section class="card blue hero">
+    <span class="pill lime" data-i18n="stage"></span>
+    <div class="eyebrow caps" data-i18n="eyebrow"></div>
+    <h1 class="caps"><span data-i18n="title1"></span><br><span class="line2" data-i18n="title2"></span></h1>
+    <p data-i18n="intro"></p>
+  </section>
+
+  <section class="card white">
+    <h2 class="caps"><span class="num">1</span><span data-i18n="sProject"></span></h2>
+    <div class="grid">
+      <div>
+        <label class="f" for="client" data-i18n="client"></label>
+        <input type="text" id="client" data-i18n-ph="clientPh">
+        <div class="hint" data-i18n="clientHint"></div>
+      </div>
+      <div>
+        <label class="f" data-i18n="formats"></label>
+        <div class="toggles" id="formats"></div>
+      </div>
+      <div class="pair">
+        <div>
+          <label class="f" for="width" data-i18n="width"></label>
+          <input type="number" id="width" value="500" min="10" max="8000" step="1">
+        </div>
+        <div>
+          <label class="f" for="height" data-i18n="height"></label>
+          <input type="number" id="height" value="500" min="10" max="8000" step="1">
+        </div>
+      </div>
+      <div><div class="hint" style="margin-top:30px" data-i18n="sizeHint"></div></div>
+      <div class="full">
+        <label class="f" for="colorName" data-i18n="colors"></label>
+        <div class="color-add">
+          <input type="color" class="swatch-pick" id="colorPick" value="#1f4dff" data-i18n-title="pickColor">
+          <input type="text" class="hex" id="colorHex" placeholder="#1F4DFF" maxlength="7">
+          <input type="text" id="colorName" data-i18n-ph="colorNamePh">
+          <button class="btn lime" id="colorAdd" type="button" data-i18n="add"></button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="palbar">
+          <button class="btn ghost" id="palSave" type="button" data-i18n="palSave"></button>
+          <select id="palList" aria-label="Saved palettes"></select>
+          <button class="rm" id="palDel" type="button" disabled>🗑</button>
+        </div>
+        <div class="hint" id="palMsg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card dark">
+    <h2 class="caps"><span class="num">2</span><span data-i18n="sFiles"></span></h2>
+    <div id="drop">
+      <div class="big caps" data-i18n="dropBig"></div>
+      <div class="small" data-i18n="dropSmall"></div>
+      <div class="tags"><span>SVG</span><span>PNG</span><span>PDF</span><span>AI</span><span>PSD</span><span>FIG</span></div>
+      <input type="file" id="picker" multiple hidden>
+    </div>
+    <div class="drop-msg" id="dropMsg"></div>
+    <div class="tray" id="tray"></div>
+  </section>
+
+  <section class="card blue" id="resultCard">
+    <div class="result-head">
+      <h2 class="caps"><span class="num lime-num">3</span><span data-i18n="sResult"></span></h2>
+    </div>
+    <p class="result-note" data-i18n="resultNote"></p>
+    <div class="blockers" id="blockers"></div>
+    <div class="missing" id="missing"></div>
+    <div class="result-grid" id="resultGrid"></div>
+    <div class="dl-row">
+      <button class="btn lime big caps" id="download" data-i18n="download"></button>
+      <span class="dl-info" id="dlInfo"></span>
+    </div>
+  </section>
+</main>
+<div id="svgWork" aria-hidden="true"></div>
+
+<script>
+// ---- ტექსტები 7 ენაზე ----
+const T = {
+  ka: {
+    light: 'ღია', dark: 'მუქი', stage: 'v1',
+    eyebrow: 'ფაილები შენს კომპიუტერზე რჩება',
+    title1: 'ლოგოს', title2: 'ჩაბარება',
+    intro: 'ჩააგდე ლოგო, აირჩიე ფერები და ფორმატები და ხელსაწყო ყველაფერს თავად გააკეთებს და დაალაგებს.',
+    sProject: 'პროექტი', client: 'კლიენტის სახელი', clientPh: 'მაგ. Samezoblo',
+    clientHint: 'ასე დაიწყება ყველა ფაილის სახელი.',
+    formats: 'რა ფორმატები გინდა თითო ფერზე', width: 'სიგანე (px)', height: 'სიმაღლე (px)',
+    sizeHint: 'PNG, JPG და PDF ამ ზომისა იქნება. ლოგო ცენტრში ჩაჯდება და პროპორციას შეინარჩუნებს.',
+    colors: 'ბრენდის ფერები', pickColor: 'ფერის არჩევა', colorNamePh: 'სახელი, მაგ. Blue', add: '+ დამატება',
+    noColors: 'ჯერ ფერი არ დაგიმატებია.', colorExists: n => `ფერი „${n}“ უკვე დამატებულია.`, remove: 'ამოშლა',
+    sFiles: 'ფაილები', dropBig: 'ჩააგდე ფაილები აქ', dropSmall: 'ან დააკლიკე ასარჩევად',
+    unsupported: 'ამ ფორმატს არ ვიცნობ. ZIP-ში არ ჩაიდება.',
+    choose: 'აირჩიე', allColors: 'ყველა ფერი', source: 'სამუშაო ფაილი', logo: 'ლოგო', recolorOn: 'არჩეულ ფერში',
+    sNoColors: 'დაამატე ბრენდის ფერები',
+    added: n => `დაემატა ${n} ფაილი.`, dupes: n => `${n} ფაილი უკვე დამატებული იყო, ხელახლა არ ჩავამატე.`,
+    goto: 'შედეგზე გადასვლა ↓', fromName: 'ფერი ფაილის სახელიდან ამოვიცანი',
+    sResult: 'შედეგი',
+    resultNote: 'ასე ჩაიდება ფაილები ZIP-ში. სახელი შეგიძლია აქვე შეცვალო. შენი ორიგინალი ფაილები არ იცვლება.',
+    download: 'ZIP-ის ჩამოტვირთვა', nothingYet: 'ჯერ მზა ფაილი არ არის.',
+    bClient: 'ჩაწერე კლიენტის სახელი', bFill: n => `${n} ფაილზე აირჩიე ფერი ან ტიპი (ფაილების ბლოკში)`,
+    bDup: n => `${n} ფაილს ერთნაირი სახელი აქვს: შეცვალე სახელი ბარათზე`,
+    dupName: 'ერთნაირი სახელი', generated: 'გაკეთდა', aiCompat: 'AI (PDF-თავსებადი)', recolored: 'გადაღებილია', original: 'ორიგინალი',
+    inZip: n => `ZIP-ში ჩაიდება ${n} ფაილი.`, skipped: n => `${n} უცნობი ფაილი არ ჩაიდება.`,
+    building: 'ვაწყობ ZIP-ს…', done: 'ZIP ჩამოიტვირთა.',
+    missTitle: 'რა აკლია', missNone: 'ყველაფერი ადგილზეა.',
+    missSource: 'სამუშაო ფაილი (AI, PSD, FIG ან INDD)',
+    whyIllustrator: 'ბრაუზერი ამ ფორმატს ვერ ქმნის: Illustrator-იდან შეინახე და აქ ჩააგდე',
+    whySvg: 'ამის გასაკეთებლად SVG ლოგო ჩააგდე',
+    whyNone: 'ამ ფერის ლოგო ჯერ არ არის',
+    svgText: 'SVG-ში ტექსტია: PDF-ში რომ გადავიდეს, Illustrator-ში Create Outlines გაუკეთე',
+    renderFail: 'ვერ დავამუშავე',
+  },
+  en: {
+    light: 'Light', dark: 'Dark', stage: 'v1',
+    eyebrow: 'Your files never leave this computer',
+    title1: 'Logo', title2: 'Handoff',
+    intro: 'Drop your logo, pick colors and formats, and the tool makes and organizes everything for you.',
+    sProject: 'Project', client: 'Client name', clientPh: 'e.g. Samezoblo',
+    clientHint: 'Every file name will start with this.',
+    formats: 'Formats you want for each color', width: 'Width (px)', height: 'Height (px)',
+    sizeHint: 'PNG, JPG and PDF will be this size. The logo is centered and keeps its proportions.',
+    colors: 'Brand colors', pickColor: 'Pick a color', colorNamePh: 'Name, e.g. Blue', add: '+ Add',
+    noColors: 'No colors added yet.', colorExists: n => `Color “${n}” is already added.`, remove: 'Remove',
+    sFiles: 'Files', dropBig: 'Drop files here', dropSmall: 'or click to choose',
+    unsupported: 'Unknown format. It won’t go into the ZIP.',
+    choose: 'Choose', allColors: 'All colors', source: 'Working file', logo: 'Logo', recolorOn: 'To chosen color',
+    sNoColors: 'Add brand colors',
+    added: n => `Added ${n} file${n === 1 ? '' : 's'}.`, dupes: n => `${n} file${n === 1 ? ' was' : 's were'} already added, skipped.`,
+    goto: 'Go to result ↓', fromName: 'Color recognized from the file name',
+    sResult: 'Result',
+    resultNote: 'This is how the files will go into the ZIP. You can rename them right here. Your original files are not changed.',
+    download: 'Download ZIP', nothingYet: 'No files ready yet.',
+    bClient: 'Enter the client name', bFill: n => `Choose a color or type for ${n} file${n === 1 ? '' : 's'} (in the Files block)`,
+    bDup: n => `${n} files have the same name: rename them on their cards`,
+    dupName: 'Same name', generated: 'Generated', aiCompat: 'AI (PDF-compatible)', recolored: 'Recolored', original: 'Original',
+    inZip: n => `${n} file${n === 1 ? '' : 's'} will go into the ZIP.`, skipped: n => `${n} unknown file${n === 1 ? '' : 's'} left out.`,
+    building: 'Building ZIP…', done: 'ZIP downloaded.',
+    missTitle: 'What’s missing', missNone: 'Everything is in place.',
+    missSource: 'Working file (AI, PSD, FIG or INDD)',
+    whyIllustrator: 'browsers can’t create this format: save it from Illustrator and drop it here',
+    whySvg: 'drop an SVG logo to make this',
+    whyNone: 'no logo in this color yet',
+    svgText: 'The SVG has live text: outline it in Illustrator (Create Outlines) so it shows in the PDF',
+    renderFail: 'Could not process',
+  },
+  ru: {
+    light: 'Светлая', dark: 'Тёмная', stage: 'v1',
+    eyebrow: 'Файлы остаются на вашем компьютере',
+    title1: 'Передача', title2: 'логотипа',
+    intro: 'Загрузите логотип, выберите цвета и форматы — инструмент сам всё сделает и разложит по папкам.',
+    sProject: 'Проект', client: 'Имя клиента', clientPh: 'напр. Samezoblo',
+    clientHint: 'С этого будут начинаться все имена файлов.',
+    formats: 'Какие форматы нужны для каждого цвета', width: 'Ширина (px)', height: 'Высота (px)',
+    sizeHint: 'PNG, JPG и PDF будут этого размера. Логотип по центру, пропорции сохраняются.',
+    colors: 'Цвета бренда', pickColor: 'Выбрать цвет', colorNamePh: 'Название, напр. Blue', add: '+ Добавить',
+    noColors: 'Цвета ещё не добавлены.', colorExists: n => `Цвет «${n}» уже добавлен.`, remove: 'Удалить',
+    sFiles: 'Файлы', dropBig: 'Перетащите файлы сюда', dropSmall: 'или нажмите, чтобы выбрать',
+    unsupported: 'Неизвестный формат. Не попадёт в ZIP.',
+    choose: 'Выберите', allColors: 'Все цвета', source: 'Рабочий файл', logo: 'Логотип', recolorOn: 'В выбранный цвет',
+    sNoColors: 'Добавьте цвета бренда',
+    added: n => `Добавлено файлов: ${n}.`, dupes: n => `Уже были добавлены, пропущено: ${n}.`,
+    goto: 'К результату ↓', fromName: 'Цвет распознан по имени файла',
+    sResult: 'Результат',
+    resultNote: 'Так файлы попадут в ZIP. Имя можно изменить прямо здесь. Ваши исходные файлы не меняются.',
+    download: 'Скачать ZIP', nothingYet: 'Готовых файлов пока нет.',
+    bClient: 'Введите имя клиента', bFill: n => `Выберите цвет или тип для файлов: ${n} (в блоке «Файлы»)`,
+    bDup: n => `Одинаковое имя у файлов: ${n}. Переименуйте их на карточках`,
+    dupName: 'Одинаковое имя', generated: 'Создан', aiCompat: 'AI (совместим с PDF)', recolored: 'Перекрашен', original: 'Оригинал',
+    inZip: n => `В ZIP попадёт файлов: ${n}.`, skipped: n => `Неизвестных файлов не попадёт: ${n}.`,
+    building: 'Собираю ZIP…', done: 'ZIP скачан.',
+    missTitle: 'Чего не хватает', missNone: 'Всё на месте.',
+    missSource: 'Рабочий файл (AI, PSD, FIG или INDD)',
+    whyIllustrator: 'браузер не умеет создавать этот формат: сохраните из Illustrator и перетащите сюда',
+    whySvg: 'для этого загрузите логотип в SVG',
+    whyNone: 'логотипа в этом цвете пока нет',
+    svgText: 'В SVG есть живой текст: переведите его в кривые в Illustrator (Create Outlines), чтобы он попал в PDF',
+    renderFail: 'Не удалось обработать',
+  },
+  de: {
+    light: 'Hell', dark: 'Dunkel', stage: 'v1',
+    eyebrow: 'Deine Dateien bleiben auf diesem Computer',
+    title1: 'Logo-', title2: 'Übergabe',
+    intro: 'Logo hineinziehen, Farben und Formate wählen – das Tool erstellt und sortiert alles für dich.',
+    sProject: 'Projekt', client: 'Kundenname', clientPh: 'z. B. Samezoblo',
+    clientHint: 'Jeder Dateiname beginnt damit.',
+    formats: 'Formate pro Farbe', width: 'Breite (px)', height: 'Höhe (px)',
+    sizeHint: 'PNG, JPG und PDF erhalten diese Größe. Das Logo wird zentriert, Proportionen bleiben erhalten.',
+    colors: 'Markenfarben', pickColor: 'Farbe wählen', colorNamePh: 'Name, z. B. Blue', add: '+ Hinzufügen',
+    noColors: 'Noch keine Farben hinzugefügt.', colorExists: n => `Die Farbe „${n}“ ist schon hinzugefügt.`, remove: 'Entfernen',
+    sFiles: 'Dateien', dropBig: 'Dateien hier ablegen', dropSmall: 'oder klicken zum Auswählen',
+    unsupported: 'Unbekanntes Format. Kommt nicht ins ZIP.',
+    choose: 'Wählen', allColors: 'Alle Farben', source: 'Arbeitsdatei', logo: 'Logo', recolorOn: 'In gewählter Farbe',
+    sNoColors: 'Markenfarben hinzufügen',
+    added: n => `${n} Datei(en) hinzugefügt.`, dupes: n => `${n} Datei(en) waren schon da und wurden übersprungen.`,
+    goto: 'Zum Ergebnis ↓', fromName: 'Farbe am Dateinamen erkannt',
+    sResult: 'Ergebnis',
+    resultNote: 'So landen die Dateien im ZIP. Namen kannst du hier direkt ändern. Deine Originaldateien bleiben unverändert.',
+    download: 'ZIP herunterladen', nothingYet: 'Noch keine fertigen Dateien.',
+    bClient: 'Kundennamen eingeben', bFill: n => `Für ${n} Datei(en) Farbe oder Typ wählen (im Block „Dateien“)`,
+    bDup: n => `${n} Dateien haben denselben Namen: auf den Karten umbenennen`,
+    dupName: 'Gleicher Name', generated: 'Erstellt', aiCompat: 'AI (PDF-kompatibel)', recolored: 'Umgefärbt', original: 'Original',
+    inZip: n => `${n} Datei(en) kommen ins ZIP.`, skipped: n => `${n} unbekannte Datei(en) ausgelassen.`,
+    building: 'ZIP wird erstellt…', done: 'ZIP heruntergeladen.',
+    missTitle: 'Was fehlt', missNone: 'Alles vollständig.',
+    missSource: 'Arbeitsdatei (AI, PSD, FIG oder INDD)',
+    whyIllustrator: 'Browser können dieses Format nicht erzeugen: aus Illustrator speichern und hier ablegen',
+    whySvg: 'dafür ein SVG-Logo ablegen',
+    whyNone: 'noch kein Logo in dieser Farbe',
+    svgText: 'Das SVG enthält Live-Text: in Illustrator in Pfade umwandeln (Create Outlines), damit er im PDF erscheint',
+    renderFail: 'Konnte nicht verarbeitet werden',
+  },
+  fr: {
+    light: 'Clair', dark: 'Sombre', stage: 'v1',
+    eyebrow: 'Vos fichiers restent sur cet ordinateur',
+    title1: 'Livraison', title2: 'du logo',
+    intro: 'Déposez votre logo, choisissez couleurs et formats : l’outil crée et range tout pour vous.',
+    sProject: 'Projet', client: 'Nom du client', clientPh: 'ex. Samezoblo',
+    clientHint: 'Chaque nom de fichier commencera ainsi.',
+    formats: 'Formats voulus pour chaque couleur', width: 'Largeur (px)', height: 'Hauteur (px)',
+    sizeHint: 'Les PNG, JPG et PDF auront cette taille. Le logo est centré et garde ses proportions.',
+    colors: 'Couleurs de marque', pickColor: 'Choisir une couleur', colorNamePh: 'Nom, ex. Blue', add: '+ Ajouter',
+    noColors: 'Aucune couleur ajoutée.', colorExists: n => `La couleur « ${n} » est déjà ajoutée.`, remove: 'Supprimer',
+    sFiles: 'Fichiers', dropBig: 'Déposez les fichiers ici', dropSmall: 'ou cliquez pour choisir',
+    unsupported: 'Format inconnu. Il ne sera pas dans le ZIP.',
+    choose: 'Choisir', allColors: 'Toutes les couleurs', source: 'Fichier de travail', logo: 'Logo', recolorOn: 'Dans la couleur choisie',
+    sNoColors: 'Ajoutez les couleurs de marque',
+    added: n => `Fichiers ajoutés : ${n}.`, dupes: n => `Déjà ajoutés, ignorés : ${n}.`,
+    goto: 'Voir le résultat ↓', fromName: 'Couleur reconnue dans le nom du fichier',
+    sResult: 'Résultat',
+    resultNote: 'Voici comment les fichiers iront dans le ZIP. Vous pouvez les renommer ici. Vos fichiers originaux ne changent pas.',
+    download: 'Télécharger le ZIP', nothingYet: 'Aucun fichier prêt pour l’instant.',
+    bClient: 'Saisissez le nom du client', bFill: n => `Choisissez une couleur ou un type pour ${n} fichier(s) (bloc « Fichiers »)`,
+    bDup: n => `${n} fichiers ont le même nom : renommez-les sur leurs cartes`,
+    dupName: 'Même nom', generated: 'Créé', aiCompat: 'AI (compatible PDF)', recolored: 'Recoloré', original: 'Original',
+    inZip: n => `${n} fichier(s) iront dans le ZIP.`, skipped: n => `${n} fichier(s) inconnu(s) ignoré(s).`,
+    building: 'Création du ZIP…', done: 'ZIP téléchargé.',
+    missTitle: 'Ce qui manque', missNone: 'Tout est en place.',
+    missSource: 'Fichier de travail (AI, PSD, FIG ou INDD)',
+    whyIllustrator: 'les navigateurs ne savent pas créer ce format : enregistrez-le depuis Illustrator et déposez-le ici',
+    whySvg: 'déposez un logo SVG pour créer ceci',
+    whyNone: 'pas encore de logo dans cette couleur',
+    svgText: 'Le SVG contient du texte : vectorisez-le dans Illustrator (Create Outlines) pour qu’il apparaisse dans le PDF',
+    renderFail: 'Traitement impossible',
+  },
+  es: {
+    light: 'Claro', dark: 'Oscuro', stage: 'v1',
+    eyebrow: 'Tus archivos no salen de este ordenador',
+    title1: 'Entrega', title2: 'del logo',
+    intro: 'Suelta tu logo, elige colores y formatos, y la herramienta lo crea y ordena todo por ti.',
+    sProject: 'Proyecto', client: 'Nombre del cliente', clientPh: 'p. ej. Samezoblo',
+    clientHint: 'Todos los nombres de archivo empezarán así.',
+    formats: 'Formatos que quieres para cada color', width: 'Ancho (px)', height: 'Alto (px)',
+    sizeHint: 'PNG, JPG y PDF tendrán este tamaño. El logo va centrado y mantiene sus proporciones.',
+    colors: 'Colores de marca', pickColor: 'Elegir color', colorNamePh: 'Nombre, p. ej. Blue', add: '+ Añadir',
+    noColors: 'Aún no hay colores.', colorExists: n => `El color «${n}» ya está añadido.`, remove: 'Quitar',
+    sFiles: 'Archivos', dropBig: 'Suelta los archivos aquí', dropSmall: 'o haz clic para elegir',
+    unsupported: 'Formato desconocido. No irá en el ZIP.',
+    choose: 'Elegir', allColors: 'Todos los colores', source: 'Archivo de trabajo', logo: 'Logo', recolorOn: 'En el color elegido',
+    sNoColors: 'Añade los colores de marca',
+    added: n => `Archivos añadidos: ${n}.`, dupes: n => `Ya estaban añadidos, omitidos: ${n}.`,
+    goto: 'Ir al resultado ↓', fromName: 'Color reconocido por el nombre del archivo',
+    sResult: 'Resultado',
+    resultNote: 'Así irán los archivos en el ZIP. Puedes cambiar los nombres aquí. Tus archivos originales no cambian.',
+    download: 'Descargar ZIP', nothingYet: 'Todavía no hay archivos listos.',
+    bClient: 'Escribe el nombre del cliente', bFill: n => `Elige color o tipo para ${n} archivo(s) (en el bloque «Archivos»)`,
+    bDup: n => `${n} archivos tienen el mismo nombre: renómbralos en sus tarjetas`,
+    dupName: 'Mismo nombre', generated: 'Creado', aiCompat: 'AI (compatible con PDF)', recolored: 'Recoloreado', original: 'Original',
+    inZip: n => `${n} archivo(s) irán en el ZIP.`, skipped: n => `${n} archivo(s) desconocido(s) omitido(s).`,
+    building: 'Creando ZIP…', done: 'ZIP descargado.',
+    missTitle: 'Qué falta', missNone: 'Todo está en su sitio.',
+    missSource: 'Archivo de trabajo (AI, PSD, FIG o INDD)',
+    whyIllustrator: 'los navegadores no pueden crear este formato: guárdalo desde Illustrator y suéltalo aquí',
+    whySvg: 'suelta un logo SVG para crear esto',
+    whyNone: 'todavía no hay logo en este color',
+    svgText: 'El SVG tiene texto editable: conviértelo a contornos en Illustrator (Create Outlines) para que salga en el PDF',
+    renderFail: 'No se pudo procesar',
+  },
+  zh: {
+    light: '浅色', dark: '深色', stage: 'v1',
+    eyebrow: '文件始终保留在你的电脑上',
+    title1: '标志', title2: '交付',
+    intro: '拖入标志，选择颜色和格式，工具会自动生成并整理所有文件。',
+    sProject: '项目', client: '客户名称', clientPh: '例如 Samezoblo',
+    clientHint: '所有文件名都将以此开头。',
+    formats: '每种颜色需要的格式', width: '宽度 (px)', height: '高度 (px)',
+    sizeHint: 'PNG、JPG 和 PDF 将使用此尺寸。标志居中并保持比例。',
+    colors: '品牌颜色', pickColor: '选择颜色', colorNamePh: '名称，例如 Blue', add: '+ 添加',
+    noColors: '还没有添加颜色。', colorExists: n => `颜色“${n}”已添加。`, remove: '删除',
+    sFiles: '文件', dropBig: '将文件拖到这里', dropSmall: '或点击选择',
+    unsupported: '未知格式，不会放入 ZIP。',
+    choose: '请选择', allColors: '所有颜色', source: '源文件', logo: '标志', recolorOn: '改为所选颜色',
+    sNoColors: '请添加品牌颜色',
+    added: n => `已添加 ${n} 个文件。`, dupes: n => `${n} 个文件已存在，已跳过。`,
+    goto: '查看结果 ↓', fromName: '已从文件名识别颜色',
+    sResult: '结果',
+    resultNote: '文件将按此方式放入 ZIP。可在此直接修改名称。原始文件不会被更改。',
+    download: '下载 ZIP', nothingYet: '还没有可用的文件。',
+    bClient: '请输入客户名称', bFill: n => `请为 ${n} 个文件选择颜色或类型（在“文件”区域）`,
+    bDup: n => `${n} 个文件名称相同：请在卡片上重命名`,
+    dupName: '名称重复', generated: '已生成', aiCompat: 'AI（兼容 PDF）', recolored: '已改色', original: '原文件',
+    inZip: n => `ZIP 中将包含 ${n} 个文件。`, skipped: n => `${n} 个未知文件未包含。`,
+    building: '正在打包 ZIP…', done: 'ZIP 已下载。',
+    missTitle: '缺少的内容', missNone: '全部齐全。',
+    missSource: '源文件（AI、PSD、FIG 或 INDD）',
+    whyIllustrator: '浏览器无法生成此格式：请在 Illustrator 中保存后拖到这里',
+    whySvg: '需要拖入 SVG 标志才能生成',
+    whyNone: '还没有这个颜色的标志',
+    svgText: 'SVG 中含有文字：请在 Illustrator 中转为轮廓（Create Outlines），才能显示在 PDF 中',
+    renderFail: '无法处理',
+  },
+};
+
+let lang = localStorage.getItem('lh-lang'); if (!T[lang]) lang = 'ka';
+const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+
+// ქართული ასოები → მთავრული (ა → Ა)
+const mtavruli = s => s.replace(/[\u10D0-\u10FA\u10FD-\u10FF]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x0BC0));
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const txt = t(el.dataset.i18n);
+    el.textContent = el.closest('.caps') && !el.closest('h1, h2') ? mtavruli(txt) : txt;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = t(el.dataset.i18nTitle));
+  document.getElementById('langSwitch').value = lang;
+  renderChips(); renderPalettes(); render();
+}
+document.getElementById('langSwitch').addEventListener('change', e => {
+  if (!T[e.target.value]) return;
+  lang = e.target.value; localStorage.setItem('lh-lang', lang); applyLang();
+});
+
+// ---- მუქი / ღია ----
+let theme = localStorage.getItem('lh-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll('#themeSwitch button').forEach(b => b.classList.toggle('on', b.dataset.theme === theme));
+}
+document.getElementById('themeSwitch').addEventListener('click', e => {
+  if (!e.target.dataset.theme) return;
+  theme = e.target.dataset.theme; localStorage.setItem('lh-theme', theme); applyTheme();
+});
+
+// ---- ფორმატები ----
+const SOURCE_ONLY = ['PSD', 'FIG', 'INDD'];          // ყოველთვის სამუშაო ფაილი
+const LOGO_ONLY   = ['PNG', 'SVG', 'PDF', 'JPG', 'JPEG', 'EPS', 'WEBP'];
+const EITHER      = ['AI'];                           // ტიპს შენ ირჩევ
+const MASTER      = ['SVG', 'PNG', 'WEBP'];           // ამათგან ხელსაწყო სხვა ფორმატებს აკეთებს
+const PREVIEWABLE = ['PNG', 'SVG', 'JPG', 'JPEG', 'WEBP', 'GIF'];
+const DEFAULT_FORMATS = ['PNG', 'SVG', 'PDF', 'AI'];
+const ALL_LOGO_FORMATS = ['PNG', 'SVG', 'PDF', 'AI', 'JPG', 'EPS'];
+const BROWSER_CANT = ['EPS'];                          // ამას ბრაუზერი ვერ ქმნის
+const ALL = '*';
+
+const TYPE_SOURCE = 'source', TYPE_LOGO = 'logo';
+
+let files = [];        // { id, file, url, oldName, ext, type, color, recolor }
+let brandColors = [];  // { name, hex }
+let nextId = 1;
+const renames = new Map();   // ავტომატური გზა → შენი შეცვლილი სახელი
+
+const $ = id => document.getElementById(id);
+
+$('formats').innerHTML = ALL_LOGO_FORMATS.map(f =>
+  `<label><input type="checkbox" value="${f}" ${DEFAULT_FORMATS.includes(f) ? 'checked' : ''}>${f}</label>`
+).join('');
+const checkedFormats = () => [...document.querySelectorAll('#formats input:checked')].map(i => i.value);
+
+function clean(s) {   // ფაილის სახელში აკრძალული სიმბოლოების მოცილება
+  return String(s).trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+const normExt = e => e === 'JPEG' ? 'JPG' : e;
+const widthPx = () => Math.min(8000, Math.max(10, parseInt($('width').value) || 500));
+const heightPx = () => Math.min(8000, Math.max(10, parseInt($('height').value) || 500));
+
+// ---- ბრენდის ფერები ----
+function normHex(v) {
+  let h = v.trim().replace(/^#/, '');
+  if (/^[0-9a-f]{3}$/i.test(h)) h = h.split('').map(c => c + c).join('');
+  return /^[0-9a-f]{6}$/i.test(h) ? '#' + h.toUpperCase() : null;
+}
+$('colorPick').addEventListener('input', e => { $('colorHex').value = e.target.value.toUpperCase(); });
+$('colorHex').addEventListener('input', e => {
+  const h = normHex(e.target.value);
+  e.target.style.borderColor = e.target.value && !h ? 'var(--bad)' : '';
+  if (h) $('colorPick').value = h;
+});
+function addColor() {
+  const name = clean($('colorName').value);
+  const hex = normHex($('colorHex').value || $('colorPick').value);
+  if (!name) { $('colorName').focus(); return; }
+  if (!hex) { $('colorHex').focus(); return; }
+  if (brandColors.some(c => c.name.toLowerCase() === name.toLowerCase())) { alert(t('colorExists', name)); return; }
+  brandColors.push({ name, hex });
+  $('colorName').value = ''; $('colorHex').value = '';
+  renderChips(); render();
+  $('colorName').focus();
+}
+$('colorAdd').addEventListener('click', addColor);
+['colorName', 'colorHex'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') addColor(); }));
+function renderChips() {
+  $('chips').innerHTML = brandColors.length
+    ? brandColors.map((c, i) => `<span class="chip"><span class="dot" style="background:${c.hex}"></span>${esc(c.name)} <code>${c.hex}</code><button data-rmc="${i}" title="${t('remove')}">×</button></span>`).join('')
+    : `<span class="none">${t('noColors')}</span>`;
+}
+$('chips').addEventListener('click', e => {
+  const i = e.target.dataset.rmc;
+  if (i !== undefined) { brandColors.splice(+i, 1); renderChips(); render(); }
+});
+
+// ---- შენახული პალიტრები (ამ ბრაუზერში, ანგარიშის გარეშე) ----
+const PAL_T = {
+  ka: { palSuffix: 'ფერთა პალიტრა', palSave: 'პალიტრის შენახვა', palPick: 'შენახული პალიტრები…', palDel: 'პალიტრის წაშლა',
+        palNeedName: 'ჯერ ჩაწერე კლიენტის (ბრენდის) სახელი: პალიტრა ამ სახელით შეინახება.', palNeedColors: 'ჯერ დაამატე ფერები.',
+        palSaved: n => `შენახულია: ${n}`, palUpdated: n => `განახლდა: ${n}`, palLoaded: n => `ჩაიტვირთა: ${n}`,
+        palDeleted: n => `წაიშალა: ${n}`, palAskDel: n => `წავშალო „${n}“?`, palHere: 'პალიტრები ინახება მხოლოდ ამ კომპიუტერის ამ ბრაუზერში.' },
+  en: { palSuffix: 'color palette', palSave: 'Save palette', palPick: 'Saved palettes…', palDel: 'Delete palette',
+        palNeedName: 'Enter the client (brand) name first: the palette is saved under it.', palNeedColors: 'Add colors first.',
+        palSaved: n => `Saved: ${n}`, palUpdated: n => `Updated: ${n}`, palLoaded: n => `Loaded: ${n}`,
+        palDeleted: n => `Deleted: ${n}`, palAskDel: n => `Delete “${n}”?`, palHere: 'Palettes are kept only in this browser on this computer.' },
+  ru: { palSuffix: 'цветовая палитра', palSave: 'Сохранить палитру', palPick: 'Сохранённые палитры…', palDel: 'Удалить палитру',
+        palNeedName: 'Сначала введите имя клиента (бренда): палитра сохранится под ним.', palNeedColors: 'Сначала добавьте цвета.',
+        palSaved: n => `Сохранено: ${n}`, palUpdated: n => `Обновлено: ${n}`, palLoaded: n => `Загружено: ${n}`,
+        palDeleted: n => `Удалено: ${n}`, palAskDel: n => `Удалить «${n}»?`, palHere: 'Палитры хранятся только в этом браузере на этом компьютере.' },
+  de: { palSuffix: 'Farbpalette', palSave: 'Palette speichern', palPick: 'Gespeicherte Paletten…', palDel: 'Palette löschen',
+        palNeedName: 'Zuerst den Kunden- (Marken-)namen eingeben: Die Palette wird darunter gespeichert.', palNeedColors: 'Zuerst Farben hinzufügen.',
+        palSaved: n => `Gespeichert: ${n}`, palUpdated: n => `Aktualisiert: ${n}`, palLoaded: n => `Geladen: ${n}`,
+        palDeleted: n => `Gelöscht: ${n}`, palAskDel: n => `„${n}“ löschen?`, palHere: 'Paletten werden nur in diesem Browser auf diesem Computer gespeichert.' },
+  fr: { palSuffix: 'palette de couleurs', palSave: 'Enregistrer la palette', palPick: 'Palettes enregistrées…', palDel: 'Supprimer la palette',
+        palNeedName: 'Saisissez d’abord le nom du client (marque) : la palette est enregistrée sous ce nom.', palNeedColors: 'Ajoutez d’abord des couleurs.',
+        palSaved: n => `Enregistrée : ${n}`, palUpdated: n => `Mise à jour : ${n}`, palLoaded: n => `Chargée : ${n}`,
+        palDeleted: n => `Supprimée : ${n}`, palAskDel: n => `Supprimer « ${n} » ?`, palHere: 'Les palettes sont gardées uniquement dans ce navigateur, sur cet ordinateur.' },
+  es: { palSuffix: 'paleta de colores', palSave: 'Guardar paleta', palPick: 'Paletas guardadas…', palDel: 'Borrar paleta',
+        palNeedName: 'Primero escribe el nombre del cliente (marca): la paleta se guarda con ese nombre.', palNeedColors: 'Primero añade colores.',
+        palSaved: n => `Guardada: ${n}`, palUpdated: n => `Actualizada: ${n}`, palLoaded: n => `Cargada: ${n}`,
+        palDeleted: n => `Borrada: ${n}`, palAskDel: n => `¿Borrar «${n}»?`, palHere: 'Las paletas se guardan solo en este navegador, en este ordenador.' },
+  zh: { palSuffix: '色板', palSave: '保存色板', palPick: '已保存的色板…', palDel: '删除色板',
+        palNeedName: '请先输入客户（品牌）名称：色板将以此名称保存。', palNeedColors: '请先添加颜色。',
+        palSaved: n => `已保存：${n}`, palUpdated: n => `已更新：${n}`, palLoaded: n => `已加载：${n}`,
+        palDeleted: n => `已删除：${n}`, palAskDel: n => `删除“${n}”？`, palHere: '色板只保存在这台电脑的这个浏览器中。' },
+};
+for (const l in PAL_T) Object.assign(T[l], PAL_T[l]);
+
+const PAL_KEY = 'lh-palettes';
+function loadPalettes() {
+  try { const p = JSON.parse(localStorage.getItem(PAL_KEY) || '[]'); return Array.isArray(p) ? p : []; }
+  catch { return []; }
+}
+const storePalettes = p => localStorage.setItem(PAL_KEY, JSON.stringify(p));
+const palTitle = p => `${p.brand} / ${t('palSuffix')}`;
+function palMsg(txt, bad) { $('palMsg').textContent = txt; $('palMsg').style.color = bad ? 'var(--bad)' : ''; }
+
+function renderPalettes() {
+  const list = loadPalettes().sort((a, b) => a.brand.localeCompare(b.brand));
+  $('palList').innerHTML = `<option value="">${esc(t('palPick'))}</option>` +
+    list.map(p => `<option value="${esc(p.brand)}">${esc(palTitle(p))} · ${p.colors.length}</option>`).join('');
+  $('palList').disabled = !list.length;
+  $('palDel').disabled = true;
+  $('palDel').title = t('palDel');
+}
+$('palSave').addEventListener('click', () => {
+  const brand = $('client').value.trim();
+  if (!brand) { palMsg(t('palNeedName'), true); $('client').focus(); return; }
+  if (!brandColors.length) { palMsg(t('palNeedColors'), true); $('colorName').focus(); return; }
+  const list = loadPalettes();
+  const i = list.findIndex(p => p.brand.toLowerCase() === brand.toLowerCase());
+  const entry = { brand, colors: brandColors.map(c => ({ name: c.name, hex: c.hex })), saved: Date.now() };
+  if (i >= 0) list[i] = entry; else list.push(entry);
+  storePalettes(list); renderPalettes();
+  $('palList').value = brand; $('palDel').disabled = false;
+  palMsg((i >= 0 ? t('palUpdated', palTitle(entry)) : t('palSaved', palTitle(entry))) + '. ' + t('palHere'));
+});
+$('palList').addEventListener('change', e => {
+  const p = loadPalettes().find(x => x.brand === e.target.value);
+  $('palDel').disabled = !p;
+  if (!p) return;
+  brandColors = p.colors.map(c => ({ name: c.name, hex: c.hex }));
+  $('client').value = p.brand;
+  renderChips(); render();
+  palMsg(t('palLoaded', palTitle(p)));
+});
+$('palDel').addEventListener('click', () => {
+  const brand = $('palList').value;
+  const p = loadPalettes().find(x => x.brand === brand);
+  if (!p || !confirm(t('palAskDel', palTitle(p)))) return;
+  storePalettes(loadPalettes().filter(x => x.brand !== brand));
+  renderPalettes(); palMsg(t('palDeleted', palTitle(p)));
+});
+renderPalettes();
+
+// ---- ფაილების დამატება ----
+function extOf(name) {
+  const i = name.lastIndexOf('.');
+  return i > 0 ? name.slice(i + 1).toUpperCase() : '';
+}
+let lastDrop = null;
+function addFiles(fileList) {
+  let added = 0, dupes = 0;
+  for (const file of fileList) {
+    if (files.some(f => f.oldName === file.name && f.file.size === file.size && f.file.lastModified === file.lastModified)) { dupes++; continue; }
+    const ext = extOf(file.name);
+    let type = '';
+    if (SOURCE_ONLY.includes(ext)) type = TYPE_SOURCE;
+    else if (LOGO_ONLY.includes(ext)) type = TYPE_LOGO;
+    const url = PREVIEWABLE.includes(ext) ? URL.createObjectURL(file) : null;
+    // SVG/PNG/WEBP ლოგო ავტომატურად ყველა ბრენდის ფერში კეთდება
+    const color = type === TYPE_LOGO && MASTER.includes(ext) ? ALL : '';
+    files.push({ id: nextId++, file, url, oldName: file.name, ext, type, color, colorAuto: false, recolor: MASTER.includes(ext) });
+    added++;
+  }
+  lastDrop = { added, dupes };
+  render();
+}
+function removeFile(id) {
+  const f = files.find(x => x.id == id);
+  if (f && f.url) URL.revokeObjectURL(f.url);
+  files = files.filter(x => x.id != id);
+  render();
+}
+function isSupported(ext) { return SOURCE_ONLY.includes(ext) || LOGO_ONLY.includes(ext) || EITHER.includes(ext); }
+const isMaster = r => r.type === TYPE_LOGO && MASTER.includes(r.ext);
+
+// ---- რა გაკეთდება: ყოველი ფაილიდან გამოსული ფაილების სია ----
+// item: { row, color (ობიექტი ან null), fmt, kind: 'gen'|'copy', folder, autoName }
+function planFor(r) {
+  const client = clean($('client').value);
+  if (!client || !isSupported(r.ext) || !r.type) return [];
+  const root = client + '_Logo';
+  if (r.type === TYPE_SOURCE) {
+    return [{ row: r, color: null, fmt: r.ext, kind: 'copy', folder: `${root}/01_Source`, autoName: `${client}_Logo_Source.${r.ext.toLowerCase()}` }];
+  }
+  if (!r.color) return [];
+  const cols = r.color === ALL ? brandColors : brandColors.filter(c => c.name === r.color);
+  const items = [];
+  for (const c of cols) {
+    const mk = (fmt, kind) => ({ row: r, color: c, fmt, kind, folder: `${root}/02_Logo/${fmt}`, autoName: `${client}_Logo_${clean(c.name)}.${fmt.toLowerCase()}` });
+    if (isMaster(r)) {
+      for (const fmt of checkedFormats()) {
+        if (BROWSER_CANT.includes(fmt)) continue;
+        if (['SVG', 'PDF', 'AI'].includes(fmt) && r.ext !== 'SVG') continue;   // ვექტორი მხოლოდ SVG-დან
+        items.push(mk(fmt, 'gen'));
+      }
+    } else {
+      items.push(mk(normExt(r.ext), 'copy'));
+    }
+  }
+  return items;
+}
+const autoPath = it => `${it.folder}/${it.autoName}`;
+const renameKey = it => `${it.row.id}|${autoPath(it)}`;
+const finalName = it => renames.get(renameKey(it)) || it.autoName;
+const finalPath = it => `${it.folder}/${finalName(it)}`;
+const allItems = () => files.flatMap(planFor);
+
+function duplicatePaths(items) {
+  const count = new Map();
+  for (const it of items) { const k = finalPath(it).toLowerCase(); count.set(k, (count.get(k) || 0) + 1); }
+  return new Set([...count].filter(([, n]) => n > 1).map(([k]) => k));
+}
+
+// ---- რა აკლია ----
+function missingList(items) {
+  const out = [];
+  if (!files.some(r => r.type === TYPE_SOURCE)) out.push({ what: t('missSource'), why: '' });
+  // ერთნაირ მიზეზებს ვაჯგუფებთ: „AI: Red, Green, White — …“
+  const groups = new Map();
+  for (const c of brandColors) {
+    // მხოლოდ PNG/WEBP ლოგო აქვს ამ ფერს (SVG არა) → SVG და PDF ვერ გაკეთდება
+    const onlyRaster = files.some(r => isMaster(r) && r.ext !== 'SVG' && (r.color === ALL || r.color === c.name))
+      && !files.some(r => isMaster(r) && r.ext === 'SVG' && (r.color === ALL || r.color === c.name));
+    for (const fmt of checkedFormats()) {
+      if (items.some(it => it.color && it.color.name === c.name && it.fmt === fmt)) continue;
+      let why = t('whyNone');
+      if (BROWSER_CANT.includes(fmt)) why = t('whyIllustrator');
+      else if (['SVG', 'PDF', 'AI'].includes(fmt) && onlyRaster) why = t('whySvg');
+      const k = fmt + '|' + why;
+      if (!groups.has(k)) groups.set(k, { fmt, why, colors: [] });
+      groups.get(k).colors.push(c.name);
+    }
+  }
+  for (const g of groups.values()) out.push({ what: `${g.fmt}: ${g.colors.join(', ')}`, why: g.why });
+  return out;
+}
+
+// ---- გადაღებვა ----
+function recolorSvg(text, hex) {
+  const keep = /^\s*(none|transparent|url\()/i;
+  let s = text
+    .replace(/\b(fill|stroke|stop-color)\s*=\s*(["'])(.*?)\2/gi, (m, a, q, v) => keep.test(v) ? m : `${a}=${q}${hex}${q}`)
+    .replace(/(^|[;{\s"'])(fill|stroke|stop-color)\s*:\s*([^;}"']+)/gi, (m, p, a, v) => keep.test(v) ? m : `${p}${a}:${hex}`);
+  s = s.replace(/<svg\b([^>]*)>/i, (m, attrs) => /\sfill\s*=/.test(attrs) ? m : `<svg${attrs} fill="${hex}">`);
+  return s;
+}
+
+// SVG-ს ვსვამთ დამალულ ადგილას, რომ ზომა და ფორმები გავზომოთ. სკრიპტებს ვშლით.
+function mountSvg(text) {
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+  const svg = doc.documentElement;
+  if (!svg || svg.nodeName.toLowerCase() !== 'svg') throw new Error('not svg');
+  svg.querySelectorAll('script, foreignObject').forEach(n => n.remove());
+  for (const el of [svg, ...svg.querySelectorAll('*')]) for (const a of [...el.attributes]) if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+  const node = document.importNode(svg, true);
+  $('svgWork').replaceChildren(node);
+  let vb = node.viewBox && node.viewBox.baseVal;
+  let box = vb && vb.width > 0 ? { x: vb.x, y: vb.y, w: vb.width, h: vb.height } : null;
+  if (!box) {
+    const w = parseFloat(node.getAttribute('width')), h = parseFloat(node.getAttribute('height'));
+    if (w > 0 && h > 0) box = { x: 0, y: 0, w, h };
+    else { const b = node.getBBox(); box = { x: b.x, y: b.y, w: b.width || 1, h: b.height || 1 }; }
+  }
+  return { node, box };
+}
+
+function fitRect(w, h, W, H) {   // ლოგო ცენტრში, პროპორციის შენარჩუნებით
+  const s = Math.min(W / w, H / h);
+  return { s, x: (W - w * s) / 2, y: (H - h * s) / 2, w: w * s, h: h * s };
+}
+
+function loadImg(url) {
+  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = url; });
+}
+
+// მასტერი → სურათი (canvas-ისთვის), საჭიროებისამებრ გადაღებილი
+const masterCache = new Map();
+async function masterImage(r, hex) {
+  const key = `${r.id}|${hex || ''}`;
+  if (masterCache.has(key)) return masterCache.get(key);
+  let res;
+  if (r.ext === 'SVG') {
+    let text = await r.file.text();
+    if (hex) text = recolorSvg(text, hex);
+    const { node, box } = mountSvg(text);
+    node.setAttribute('width', box.w); node.setAttribute('height', box.h);
+    if (!node.getAttribute('viewBox')) node.setAttribute('viewBox', `${box.x} ${box.y} ${box.w} ${box.h}`);
+    const svgText = new XMLSerializer().serializeToString(node);
+    const url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
+    res = { img: await loadImg(url), w: box.w, h: box.h, svgText: text, url };
+  } else {
+    const img = await loadImg(r.url);
+    let src = img;
+    if (hex) {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+      const d = ctx.getImageData(0, 0, c.width, c.height);
+      const R = parseInt(hex.slice(1, 3), 16), G = parseInt(hex.slice(3, 5), 16), B = parseInt(hex.slice(5, 7), 16);
+      for (let i = 0; i < d.data.length; i += 4) { d.data[i] = R; d.data[i + 1] = G; d.data[i + 2] = B; }
+      ctx.putImageData(d, 0, 0);
+      src = c;
+    }
+    res = { img: src, w: img.naturalWidth, h: img.naturalHeight };
+  }
+  masterCache.set(key, res);
+  return res;
+}
+
+async function rasterize(m, fmt, W, H) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  if (fmt === 'JPG') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); }
+  const f = fitRect(m.w, m.h, W, H);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(m.img, f.x, f.y, f.w, f.h);
+  const mime = { PNG: 'image/png', JPG: 'image/jpeg', WEBP: 'image/webp' }[fmt];
+  return new Promise(ok => c.toBlob(ok, mime, 0.95));
+}
+
+// ---- SVG → ვექტორული PDF ----
+function parsePath(d) {
+  let i = 0; const out = [];
+  const ws = () => { while (i < d.length && /[\s,]/.test(d[i])) i++; };
+  const num = () => { ws(); const m = /^[-+]?(\d*\.\d+|\d+\.?)([eE][-+]?\d+)?/.exec(d.slice(i)); if (!m) return null; i += m[0].length; return parseFloat(m[0]); };
+  const flag = () => { ws(); const c = d[i]; if (c === '0' || c === '1') { i++; return c === '1'; } return null; };
+  let cmd = null, cx = 0, cy = 0, sx = 0, sy = 0, lcx = null, lcy = null, lq = null, prev = '';
+  while (true) {
+    ws(); if (i >= d.length) break;
+    if (/[a-zA-Z]/.test(d[i])) { cmd = d[i++]; } else if (!cmd) break;
+    const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+    const P = (x, y) => rel ? [cx + x, cy + y] : [x, y];
+    if (C === 'Z') { out.push(['Z']); cx = sx; cy = sy; lcx = lq = null; prev = 'Z'; cmd = null; continue; }
+    if (C === 'M') { const x = num(), y = num(); if (y === null) break; [cx, cy] = P(x, y); sx = cx; sy = cy; out.push(['M', cx, cy]); cmd = rel ? 'l' : 'L'; prev = 'M'; lcx = lq = null; continue; }
+    if (C === 'L') { const x = num(), y = num(); if (y === null) break; [cx, cy] = P(x, y); out.push(['L', cx, cy]); prev = 'L'; lcx = lq = null; continue; }
+    if (C === 'H') { const x = num(); if (x === null) break; cx = rel ? cx + x : x; out.push(['L', cx, cy]); prev = 'L'; lcx = lq = null; continue; }
+    if (C === 'V') { const y = num(); if (y === null) break; cy = rel ? cy + y : y; out.push(['L', cx, cy]); prev = 'L'; lcx = lq = null; continue; }
+    if (C === 'C' || C === 'S') {
+      let x1, y1;
+      if (C === 'C') { const a = num(), b = num(); if (b === null) break; [x1, y1] = P(a, b); }
+      else { x1 = lcx !== null ? 2 * cx - lcx : cx; y1 = lcx !== null ? 2 * cy - lcy : cy; }
+      const c2 = num(), d2 = num(), e = num(), f = num(); if (f === null) break;
+      const [x2, y2] = P(c2, d2), [x, y] = P(e, f);
+      out.push(['C', x1, y1, x2, y2, x, y]); lcx = x2; lcy = y2; lq = null; cx = x; cy = y; continue;
+    }
+    if (C === 'Q' || C === 'T') {
+      let qx, qy;
+      if (C === 'Q') { const a = num(), b = num(); if (b === null) break; [qx, qy] = P(a, b); }
+      else { qx = lq ? 2 * cx - lq[0] : cx; qy = lq ? 2 * cy - lq[1] : cy; }
+      const e = num(), f = num(); if (f === null) break;
+      const [x, y] = P(e, f);
+      out.push(['C', cx + 2 / 3 * (qx - cx), cy + 2 / 3 * (qy - cy), x + 2 / 3 * (qx - x), y + 2 / 3 * (qy - y), x, y]);
+      lq = [qx, qy]; lcx = null; cx = x; cy = y; continue;
+    }
+    if (C === 'A') {
+      const rx = num(), ry = num(), rot = num(), la = flag(), sw = flag(), e = num(), f = num(); if (f === null || la === null || sw === null) break;
+      const [x, y] = P(e, f);
+      for (const seg of arcToCubics(cx, cy, rx, ry, rot, la, sw, x, y)) out.push(['C', ...seg]);
+      cx = x; cy = y; lcx = lq = null; continue;
+    }
+    break;
+  }
+  return out;
+}
+
+function arcToCubics(x1, y1, rx, ry, angle, large, sweep, x2, y2) {
+  if (!rx || !ry || (x1 === x2 && y1 === y2)) return [[x1, y1, x2, y2, x2, y2]];
+  const phi = angle * Math.PI / 180, cos = Math.cos(phi), sin = Math.sin(phi);
+  const dx = (x1 - x2) / 2, dy = (y1 - y2) / 2;
+  const x1p = cos * dx + sin * dy, y1p = -sin * dx + cos * dy;
+  rx = Math.abs(rx); ry = Math.abs(ry);
+  const lam = x1p * x1p / (rx * rx) + y1p * y1p / (ry * ry);
+  if (lam > 1) { const s = Math.sqrt(lam); rx *= s; ry *= s; }
+  const num = rx * rx * ry * ry - rx * rx * y1p * y1p - ry * ry * x1p * x1p;
+  const den = rx * rx * y1p * y1p + ry * ry * x1p * x1p;
+  let co = Math.sqrt(Math.max(0, num / den)); if (large === sweep) co = -co;
+  const cxp = co * rx * y1p / ry, cyp = -co * ry * x1p / rx;
+  const cx = cos * cxp - sin * cyp + (x1 + x2) / 2, cy = sin * cxp + cos * cyp + (y1 + y2) / 2;
+  const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+  const t1 = ang(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
+  let dt = ang((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry);
+  if (!sweep && dt > 0) dt -= 2 * Math.PI; else if (sweep && dt < 0) dt += 2 * Math.PI;
+  const n = Math.max(1, Math.ceil(Math.abs(dt) / (Math.PI / 2))), d = dt / n, k = 4 / 3 * Math.tan(d / 4);
+  const map = (x, y) => [cx + cos * rx * x - sin * ry * y, cy + sin * rx * x + cos * ry * y];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a1 = t1 + i * d, a2 = a1 + d, c1 = Math.cos(a1), s1 = Math.sin(a1), c2 = Math.cos(a2), s2 = Math.sin(a2);
+    out.push([...map(c1 - k * s1, s1 + k * c1), ...map(c2 + k * s2, s2 - k * c2), ...map(c2, s2)]);
+  }
+  return out;
+}
+
+function shapeToD(el) {
+  const g = n => parseFloat(el.getAttribute(n)) || 0;
+  switch (el.localName) {
+    case 'path': return el.getAttribute('d') || '';
+    case 'rect': {
+      const x = g('x'), y = g('y'), w = g('width'), h = g('height');
+      let rx = el.hasAttribute('rx') ? g('rx') : g('ry'), ry = el.hasAttribute('ry') ? g('ry') : rx;
+      rx = Math.min(rx, w / 2); ry = Math.min(ry, h / 2);
+      if (!rx || !ry) return `M${x} ${y}H${x + w}V${y + h}H${x}Z`;
+      return `M${x + rx} ${y}H${x + w - rx}A${rx} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${rx} ${ry} 0 0 1 ${x + w - rx} ${y + h}H${x + rx}A${rx} ${ry} 0 0 1 ${x} ${y + h - ry}V${y + ry}A${rx} ${ry} 0 0 1 ${x + rx} ${y}Z`;
+    }
+    case 'circle': { const cx = g('cx'), cy = g('cy'), r = g('r'); return `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`; }
+    case 'ellipse': { const cx = g('cx'), cy = g('cy'), rx = g('rx'), ry = g('ry'); return `M${cx - rx} ${cy}A${rx} ${ry} 0 1 0 ${cx + rx} ${cy}A${rx} ${ry} 0 1 0 ${cx - rx} ${cy}Z`; }
+    case 'line': return `M${g('x1')} ${g('y1')}L${g('x2')} ${g('y2')}`;
+    case 'polyline': case 'polygon': {
+      const p = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+      let d = ''; for (let i = 0; i + 1 < p.length; i += 2) d += (i ? 'L' : 'M') + p[i] + ' ' + p[i + 1];
+      return d + (el.localName === 'polygon' ? 'Z' : '');
+    }
+  }
+  return '';
+}
+
+function cssColorToRgb(c) {
+  const m = /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(c || '');
+  return m ? [m[1] / 255, m[2] / 255, m[3] / 255] : [0, 0, 0];
+}
+const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const f3 = n => (Math.round(n * 1000) / 1000).toString();
+
+async function svgToPdf(r, hex, W, H) {
+  const text = await r.file.text();
+  const { node, box } = mountSvg(text);
+  const fit = fitRect(box.w, box.h, W, H);
+  const rootInv = node.getScreenCTM().inverse();
+  let ops = '', hasText = false;
+  for (const el of node.querySelectorAll('*')) {
+    if (el.closest('defs, clipPath, mask, symbol, pattern, marker')) continue;
+    if (el.localName === 'text' || el.localName === 'use') { hasText = hasText || el.localName === 'text'; continue; }
+    if (!['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon'].includes(el.localName)) continue;
+    let hidden = false;
+    for (let p = el; p && p !== node; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.display === 'none' || cs.visibility === 'hidden') { hidden = true; break; } }
+    if (hidden) continue;
+    const cs = getComputedStyle(el);
+    const hasFill = cs.fill !== 'none' && el.localName !== 'line' && el.localName !== 'polyline';
+    const sw = parseFloat(cs.strokeWidth) || 0;
+    const hasStroke = cs.stroke !== 'none' && sw > 0;
+    if (!hasFill && !hasStroke) continue;
+    const segs = parsePath(shapeToD(el));
+    if (!segs.length) continue;
+    const M = rootInv.multiply(el.getScreenCTM());
+    const P = (x, y) => {
+      const vx = M.a * x + M.c * y + M.e, vy = M.b * x + M.d * y + M.f;
+      return [f3(fit.x + (vx - box.x) * fit.s), f3(H - (fit.y + (vy - box.y) * fit.s))];
+    };
+    let path = '';
+    for (const s of segs) {
+      if (s[0] === 'M') path += P(s[1], s[2]).join(' ') + ' m\n';
+      else if (s[0] === 'L') path += P(s[1], s[2]).join(' ') + ' l\n';
+      else if (s[0] === 'C') path += [...P(s[1], s[2]), ...P(s[3], s[4]), ...P(s[5], s[6])].join(' ') + ' c\n';
+      else path += 'h\n';
+    }
+    const fillRgb = hex ? hexToRgb(hex) : cssColorToRgb(cs.fill);
+    const strokeRgb = hex ? hexToRgb(hex) : cssColorToRgb(cs.stroke);
+    const scale = fit.s * Math.sqrt(Math.abs(M.a * M.d - M.b * M.c));
+    let style = '';
+    if (hasFill) style += fillRgb.map(f3).join(' ') + ' rg\n';
+    if (hasStroke) style += strokeRgb.map(f3).join(' ') + ' RG\n' + f3(sw * scale) + ' w\n';
+    const evenodd = cs.fillRule === 'evenodd';
+    const paint = hasFill && hasStroke ? (evenodd ? 'B*' : 'B') : hasFill ? (evenodd ? 'f*' : 'f') : 'S';
+    ops += 'q\n' + style + path + paint + '\nQ\n';
+  }
+  $('svgWork').replaceChildren();
+  return { blob: buildPdf(ops, W, H), hasText };
+}
+
+function buildPdf(content, W, H) {
+  const objs = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << >> >>`,
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+  ];
+  let out = '%PDF-1.4\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return new Blob([out], { type: 'application/pdf' });
+}
+
+// ---- ერთი გამოსული ფაილის დამზადება (ქეშით) ----
+const outCache = new Map();
+async function produce(it) {
+  const r = it.row, hex = it.color && r.recolor ? it.color.hex : null;
+  const W = widthPx(), H = heightPx();
+  const key = `${r.id}|${it.fmt}|${it.kind}|${hex}|${W}x${H}`;
+  if (outCache.has(key)) return outCache.get(key);
+  let res;
+  if (it.kind === 'copy') {
+    res = { blob: r.file, url: r.url, note: 'original' };
+  } else if (it.fmt === 'SVG') {
+    const text = await r.file.text();
+    const blob = hex ? new Blob([recolorSvg(text, hex)], { type: 'image/svg+xml' }) : r.file;
+    res = { blob, url: URL.createObjectURL(blob), note: hex ? 'recolored' : 'original' };
+  } else if (it.fmt === 'PDF' || it.fmt === 'AI') {
+    // AI: Illustrator-ის ფაილები შიგნით PDF-ია, ამიტომ იგივე ვექტორს .ai გაფართოებით ვინახავთ
+    const { blob, hasText } = await svgToPdf(r, hex, W, H);
+    res = { blob: it.fmt === 'AI' ? new Blob([blob], { type: 'application/illustrator' }) : blob, url: null, note: it.fmt === 'AI' ? 'aiCompat' : 'generated', warn: hasText ? t('svgText') : '' };
+  } else {
+    const m = await masterImage(r, hex);
+    const blob = await rasterize(m, it.fmt, W, H);
+    res = { blob, url: URL.createObjectURL(blob), note: 'generated' };
+  }
+  outCache.set(key, res);
+  return res;
+}
+
+// ---- ფერის ამოცნობა სახელიდან (მაგ. logo_red.pdf → Red), მხოლოდ თუ ზუსტად ერთი ემთხვევა ----
+function detectColor(name) {
+  const words = name.toLowerCase().replace(/\.[^.]+$/, '').split(/[^a-z0-9\u10D0-\u10FF]+/);
+  const hits = brandColors.filter(c => words.includes(c.name.toLowerCase()));
+  return hits.length === 1 ? hits[0].name : '';
+}
+function autoDetect() {
+  for (const r of files) {
+    if (r.type !== TYPE_LOGO || isMaster(r)) continue;
+    if (r.color && !r.colorAuto) continue;          // შენ აირჩიე: არ ვეხებით
+    const c = detectColor(r.oldName);
+    r.color = c; r.colorAuto = !!c;
+  }
+}
+
+// ---- ფაილების ბარათები ----
+function render() {
+  autoDetect();
+  renderTray();
+  scheduleResult();
+}
+
+function renderTray() {
+  const colorOpts = r => [`<option value="">${t('choose')}</option>`]
+    .concat(brandColors.map(c => `<option ${c.name === r.color ? 'selected' : ''}>${esc(c.name)}</option>`)).join('');
+  $('tray').innerHTML = files.map(r => {
+    let ctl = '';
+    if (!isSupported(r.ext)) {
+      ctl = `<div class="ctl bad">${t('unsupported')}</div>`;
+    } else {
+      if (EITHER.includes(r.ext)) {
+        ctl += `<select data-id="${r.id}" data-field="type" class="${r.type ? '' : 'need'}">
+            <option value="">${t('choose')}</option>
+            <option value="${TYPE_SOURCE}" ${r.type === TYPE_SOURCE ? 'selected' : ''}>${t('source')}</option>
+            <option value="${TYPE_LOGO}" ${r.type === TYPE_LOGO ? 'selected' : ''}>${t('logo')}</option></select>`;
+      } else if (r.type === TYPE_SOURCE) {
+        ctl += `<div class="ctl-label">${t('source')}</div>`;
+      }
+      if (isMaster(r)) {
+        const fm = planFor(r).map(i => i.fmt);
+        ctl += `<div class="ctl-label">${t('allColors')}</div>`;
+        if (fm.length) ctl += `<div class="fmts">${[...new Set(fm)].map(f => `<span>${f}</span>`).join('')}</div>`;
+        ctl += `<label class="rc-toggle"><input type="checkbox" data-id="${r.id}" data-field="recolor" ${r.recolor ? 'checked' : ''}>${t('recolorOn')}</label>`;
+      } else if (r.type === TYPE_LOGO) {
+        ctl += `<select data-id="${r.id}" data-field="color" class="${r.color ? '' : 'need'}">${colorOpts(r)}</select>`;
+        if (r.colorAuto) ctl += `<div class="ctl-hint">${t('fromName')}</div>`;
+      }
+      ctl = `<div class="ctl">${ctl}</div>`;
+    }
+    return `<div class="thumb" title="${esc(r.oldName)}">
+      <button class="x" data-rm="${r.id}" title="${t('remove')}">×</button>
+      <div class="img checker">${r.url ? `<img src="${r.url}" alt="">` : `<span class="ext">${esc(r.ext || '?')}</span>`}</div>
+      <div class="name">${esc(r.oldName)}</div>${ctl}</div>`;
+  }).join('');
+  let msg = '';
+  if (lastDrop) {
+    if (lastDrop.added) msg += `<b>${t('added', lastDrop.added)}</b> `;
+    if (lastDrop.dupes) msg += `<span class="warn">${t('dupes', lastDrop.dupes)}</span>`;
+  }
+  if (files.length) msg += `<br><a href="#resultCard" class="goto">${t('goto')}</a>`;
+  $('dropMsg').innerHTML = msg;
+}
+
+// ---- შედეგი ----
+function blockers(items) {
+  const b = [];
+  if (!clean($('client').value)) b.push(t('bClient'));
+  if (files.length && !brandColors.length) b.push(t('sNoColors'));
+  const noColor = files.filter(r => r.type === TYPE_LOGO && isSupported(r.ext) && !r.color).length
+    + files.filter(r => EITHER.includes(r.ext) && !r.type).length;
+  if (noColor) b.push(t('bFill', noColor));
+  const d = duplicatePaths(items);
+  if (d.size) b.push(t('bDup', items.filter(it => d.has(finalPath(it).toLowerCase())).length));
+  return b;
+}
+
+let resultTimer = null, resultToken = 0;
+function scheduleResult() { clearTimeout(resultTimer); resultTimer = setTimeout(renderResult, 120); }
+
+async function renderResult() {
+  const token = ++resultToken;
+  const items = allItems();
+  const dups = duplicatePaths(items);
+  const b = blockers(items);
+  $('blockers').innerHTML = b.map(x => `<span class="pill">${esc(x)}</span>`).join('');
+
+  // კლიენტის სახელის გარეშე არაფერი კეთდება, ამიტომ „რა აკლია“ ჯერ არ ვაჩვენებთ
+  const showMiss = !!clean($('client').value) && (brandColors.length || files.length);
+  const miss = showMiss ? missingList(items) : [];
+  $('missing').style.display = showMiss ? '' : 'none';
+  $('missing').innerHTML = `<h3 class="caps">${mtavruli(t('missTitle'))}</h3>` + (miss.length
+    ? `<ul>${miss.map(m => `<li>✕ <b>${esc(m.what)}</b>${m.why ? ` <span class="why">— ${esc(m.why)}</span>` : ''}</li>`).join('')}</ul>`
+    : `<span class="ok">✓ ${t('missNone')}</span>`);
+
+  const skipped = files.filter(r => !isSupported(r.ext)).length;
+  $('download').disabled = !items.length || b.length > 0;
+  $('dlInfo').textContent = items.length ? t('inZip', items.length) + (skipped ? ' ' + t('skipped', skipped) : '') : t('nothingYet');
+
+  const outs = [];
+  for (const it of items) {
+    try { outs.push(await produce(it)); } catch (e) { console.error(e); outs.push({ failed: true }); }
+    if (token !== resultToken) return;
+  }
+  $('resultGrid').innerHTML = items.map((it, i) => {
+    const o = outs[i], isDup = dups.has(finalPath(it).toLowerCase());
+    const show = o.url && PREVIEWABLE.includes(it.fmt);
+    const tag = o.failed ? `<span class="tag warn">${t('renderFail')}</span>`
+      : isDup ? `<span class="tag warn">⚠ ${t('dupName')}</span>`
+      : o.warn ? `<span class="tag warn" title="${esc(o.warn)}">⚠ ${esc(o.warn)}</span>`
+      : `<span class="tag ${o.note === 'original' ? 'plain' : ''}">${t(o.note)}</span>`;
+    return `<div class="rcard ${isDup ? 'dup' : ''}">
+      <div class="img checker">${show ? `<img src="${o.url}" alt="">` : `<span class="ext">${esc(it.fmt)}</span>`}</div>
+      <input class="nm" data-auto="${esc(renameKey(it))}" data-ext="${it.fmt.toLowerCase()}" value="${esc(finalName(it))}" spellcheck="false">
+      <div class="path">${esc(it.folder)}/</div>${tag}
+    </div>`;
+  }).join('');
+}
+
+// სახელის შეცვლა შედეგის ბარათზე
+$('resultGrid').addEventListener('change', e => {
+  const el = e.target;
+  if (!el.dataset.auto) return;
+  let v = clean(el.value);
+  const ext = '.' + el.dataset.ext;
+  if (!v || v === ext) { renames.delete(el.dataset.auto); render(); return; }
+  if (!v.toLowerCase().endsWith(ext)) v += ext;
+  renames.set(el.dataset.auto, v);
+  render();
+});
+$('resultGrid').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.auto) e.target.blur(); });
+
+// ---- ZIP (ბრაუზერშივე, შეკუმშვის გარეშე) ----
+const CRC_TABLE = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(entries) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  const now = new Date();
+  const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  let offset = 0;
+  for (const e of entries) {
+    const name = enc.encode(e.name), crc = crc32(e.data), size = e.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true);
+    h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, e.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true);
+    c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, name.length, true);
+    c.setUint32(42, offset, true);
+    central.push(c, name);
+    offset += 30 + name.length + size;
+  }
+  const cdSize = central.reduce((s, x) => s + x.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end], { type: 'application/zip' });
+}
+async function buildZip() {
+  const entries = [];
+  for (const it of allItems()) {
+    const o = await produce(it);
+    entries.push({ name: finalPath(it), data: new Uint8Array(await o.blob.arrayBuffer()) });
+  }
+  return makeZip(entries);
+}
+$('download').addEventListener('click', async () => {
+  if (blockers(allItems()).length) return;
+  const btn = $('download');
+  btn.disabled = true; $('dlInfo').textContent = t('building');
+  const zip = await buildZip();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(zip);
+  a.download = clean($('client').value) + '_Logo.zip';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  btn.disabled = false; $('dlInfo').textContent = t('done');
+});
+
+// ---- მოვლენები ----
+const drop = $('drop');
+drop.addEventListener('click', () => $('picker').click());
+$('picker').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+$('tray').addEventListener('change', e => {
+  const el = e.target;
+  if (!el.dataset.field) return;
+  const r = files.find(f => f.id == el.dataset.id);
+  r[el.dataset.field] = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.field === 'color') r.colorAuto = false;
+  if (el.dataset.field === 'type') r.color = r.type === TYPE_LOGO && isMaster(r) ? ALL : '';
+  render();
+});
+$('tray').addEventListener('click', e => {
+  const id = e.target.dataset.rm;
+  if (id) { lastDrop = null; removeFile(id); }
+});
+$('client').addEventListener('input', render);
+$('formats').addEventListener('change', render);
+['width', 'height'].forEach(id => $(id).addEventListener('change', render));
+
+applyTheme();
+applyLang();
+</script>
+</body>
+</html>
